@@ -1,12 +1,9 @@
 class Solution:
-    def twoSum(self, nums: List[int], t: int) -> List[int]:
-        m = []
-        
-        for i in range(len(nums)):
-            for j in range(i+1,len(nums)):
-                if(nums[i]+nums[j] == t):
-                    m.append(i)
-                    m.append(j)
-        return m            
-
-                 
+    def twoSum(self, nums: list[int], t: int) -> list[int]:
+        seen = {}
+        for i, value in enumerate(nums):
+            # Look up the complement first so we never reuse the same index.
+            if t - value in seen:
+                return [seen[t - value], i]
+            seen[value] = i
+        return []

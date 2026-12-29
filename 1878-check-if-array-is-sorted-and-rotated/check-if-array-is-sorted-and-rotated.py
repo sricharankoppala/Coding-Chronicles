@@ -1,13 +1,8 @@
 class Solution:
     def check(self, nums: list[int]) -> bool:
-        n = len(nums)
-        c = 0
-
-        for i in range(n):
-            if nums[i]>nums[(i+1)%n]:
-                c+=1
-
-        if c<=1:
-            return True
-        else:
-            return False
+        # Include the wrap from the last element back to the first.
+        drops = 0
+        for i, value in enumerate(nums):
+            if nums[i - 1] > value:
+                drops += 1
+        return drops <= 1

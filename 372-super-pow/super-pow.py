@@ -1,18 +1,8 @@
 class Solution:
     def superPow(self, a: int, b: list[int]) -> int:
-        s = ""
-        for i in b:
-            s+=str(i)
-
-        c = int(s)
-
-
-        m = 1337
-        ans = 1
-        while(c>0):
-            if c%2==1:
-                ans = (ans*a)%m
-            a = (a*a)%m
-            c = c//2
-
-        return ans        
+        mod = 1337
+        answer = 1
+        for digit in b:
+            # Appending digit d to a decimal prefix p gives 10*p + d.
+            answer = pow(answer, 10, mod) * pow(a, digit, mod) % mod
+        return answer

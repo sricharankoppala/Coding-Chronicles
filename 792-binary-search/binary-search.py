@@ -1,15 +1,12 @@
 class Solution:
-    def search(self, nums: List[int], t: int) -> int:
-        l = 0
-        h = len(nums)-1
-
-        while(l<=h):
-            m = (l+h)//2
-            if nums[m] == t:
-                return m
-            elif nums[m]<t:
-                l = m+1
+    def search(self, nums: list[int], t: int) -> int:
+        low, high = 0, len(nums) - 1
+        while low <= high:
+            mid = (low + high) // 2
+            if nums[mid] == t:
+                return mid
+            if nums[mid] < t:
+                low = mid + 1
             else:
-                h = m-1        
-
-        return -1                    
+                high = mid - 1
+        return -1

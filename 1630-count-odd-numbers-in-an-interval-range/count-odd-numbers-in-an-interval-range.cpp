@@ -1,12 +1,7 @@
 class Solution {
 public:
     int countOdds(int low, int high) {
-        int c = 0;
-        for(int i=low;i<=high;i++){
-            if (i%2==1){
-                c+=1;
-            }
-        }
-        return c;
+        // Subtract the count strictly below low from the count through high.
+        return high / 2 + high % 2 - low / 2;
     }
 };

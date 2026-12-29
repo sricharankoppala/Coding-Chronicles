@@ -1,17 +1,11 @@
 class Solution:
     def countConsistent(self, nums: list[int]) -> int:
-        c = 0
-        n = len(nums)
-
-        for i in range(n):
-            a = nums[i]
-            m = nums[i]
-
-            for j in range(i, n):
-                a = a&nums[j]
-                m = min(m,nums[j])
-
-                if a==m:
-                    c+=1
-
-        return c
+        count = 0
+        for start in range(len(nums)):
+            bitwise_and = minimum = nums[start]
+            for end in range(start, len(nums)):
+                bitwise_and &= nums[end]
+                minimum = min(minimum, nums[end])
+                if bitwise_and == minimum:
+                    count += 1
+        return count

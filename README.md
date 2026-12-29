@@ -4,6 +4,17 @@ My collection of LeetCode solutions in Python and C++. I use this repository to 
 
 [LeetCode profile](https://leetcode.com/u/Koppala_devi_sri_charan/) · [CodeChef profile](https://www.codechef.com/users/sricharan10) · [All solutions by topic](#solutions-by-topic)
 
+## From first submission to revision
+
+The [original submissions](https://github.com/sricharankoppala/Coding-Chronicles/tree/5a2fb798f60cb66570dbb45e273ebfe7e6a865d8) are preserved for comparison. These AI-assisted revisions include local tests and short explanations of the tradeoffs.
+
+| Problem | First approach | Revised approach |
+| --- | --- | --- |
+| [Two Sum](1-two-sum/two-sum.py) | Check every pair in O(n²) time. | Store earlier indices by value. Looking up the complement before inserting handles duplicates such as `[3, 3]` without reusing an index. Expected O(n) time and O(n) space. |
+| [Median of Two Sorted Arrays](4-median-of-two-sorted-arrays/median-of-two-sorted-arrays.py) | Copy both arrays and sort. | Binary search the shorter array for a cut where neither left side exceeds the other right side. O(log(1 + min(m, n))) time and O(1) space. |
+| [Left and Right Sum Differences](2714-left-and-right-sum-differences/left-and-right-sum-differences.py) | Store both prefix and suffix arrays. | Subtract the current value from the right sum, record the difference, then add it to the left. Only two running sums are needed. |
+| [Pass the Pillow](2645-pass-the-pillow/pass-the-pillow.py) | Simulate every second. | Divide the time by the length of a trip. The quotient tells you the direction and the remainder gives the offset. O(1) time and space. |
+
 ## Two ways to use binary search
 
 In [Binary Search](792-binary-search/binary-search.py), I look for a target in a sorted list. In [Koko Eating Bananas](907-koko-eating-bananas/koko-eating-bananas.py), I search over possible speeds. Once a speed is fast enough, every higher speed also works. That lets me keep narrowing the range until I find the slowest speed that meets the deadline.
@@ -23,7 +34,7 @@ For piles `[3, 6, 7, 11]` and a limit of 8 hours, the turning point is **4 banan
 | [Sorted and Rotated](1878-check-if-array-is-sorted-and-rotated/check-if-array-is-sorted-and-rotated.py) | Count drops between neighbors, including the last and first elements. | O(n) | O(1) |
 | [Subarrays With Loose Bounds](4391-count-subarrays-with-loose-bounds/count-subarrays-with-loose-bounds.py) | Each valid run of length k adds k subarrays ending at the current position. | O(n) | O(1) |
 | [Baseball Game](682-baseball-game/baseball-game.py) | Treat the score history as a stack so the last score can be undone. | O(n) | O(n) |
-| [Left and Right Sum Differences](2714-left-and-right-sum-differences/left-and-right-sum-differences.py) | Build prefix and suffix sums before comparing each pair. | O(n) | O(n) |
+| [Left and Right Sum Differences](2714-left-and-right-sum-differences/left-and-right-sum-differences.py) | Keep running sums on both sides of the current element. | O(n) | O(1) excluding output |
 | [Split Array by Prime Indices](3936-split-array-by-prime-indices/split-array-by-prime-indices.py) | Mark prime indices with a sieve, then add the two groups separately. | O(n log log n) | O(n) |
 | [Pow(x, n)](50-powx-n/powx-n.py) | Square the base and halve the remaining exponent at each step. | O(log(1 + abs(n))) | O(1) |
 
@@ -67,6 +78,7 @@ Each link opens the implementation. The problem statement is in the same folder.
 <details>
 <summary><strong>Strings and digits</strong></summary>
 
+- [Total Character Score](4510-total-character-score/total-character-score.py)
 - [Replace All Digits with Characters](1954-replace-all-digits-with-characters/replace-all-digits-with-characters.py)
 - [Check if All A’s Appear Before All B’s](2243-check-if-all-as-appears-before-all-bs/check-if-all-as-appears-before-all-bs.py)
 - [Calculate Digit Sum of a String](2361-calculate-digit-sum-of-a-string/calculate-digit-sum-of-a-string.py)
@@ -99,12 +111,19 @@ Each link opens the implementation. The problem statement is in the same folder.
 
 </details>
 
-## Run an example
+## Run the tests
 
-The files use LeetCode’s `Solution` class. To run the Koko example locally, copy [the solution](907-koko-eating-bananas/koko-eating-bananas.py) into a Python 3.9+ file and add this below the class.
+Use Python 3.9+ from the repository root. The [test suite](tests/test_solutions.py) loads each solution directly, runs sample cases and checks edge cases such as duplicate values, empty partitions and large inputs.
 
-```python
-assert Solution().minEatingSpeed([3, 6, 7, 11], 8) == 4
+```sh
+python -m unittest discover -s tests -v
 ```
 
-Some solutions rely on imports that LeetCode provides. When running those files locally, add `from typing import List` or `from math import gcd` if the code uses those names.
+For C++, compile the [test harness](tests/count_odds.cpp) with a C++17 compiler. It checks the constant-time formula against an inclusive loop over small intervals and a large boundary case.
+
+```sh
+g++ -std=c++17 -Wall -Wextra -pedantic tests/count_odds.cpp -o count-odds
+./count-odds
+```
+
+[GitHub Actions](https://github.com/sricharankoppala/Coding-Chronicles/actions/workflows/tests.yml) runs both checks on pushes and pull requests to `main`.

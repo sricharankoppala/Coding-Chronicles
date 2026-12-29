@@ -1,18 +1,4 @@
 class Solution:
-    def finalPositionOfSnake(self, n: int, commands: List[str]) -> int:
-        m = 0
-
-        for i in commands:
-            if i=="RIGHT":
-                m+=1
-
-            elif i=="DOWN":
-                m+=n
-
-            elif i=="UP":
-                m-=n
-
-            else:
-                m-=1
-
-        return m                 
+    def finalPositionOfSnake(self, n: int, commands: list[str]) -> int:
+        change = {"RIGHT": 1, "LEFT": -1, "DOWN": n, "UP": -n}
+        return sum(change[command] for command in commands)

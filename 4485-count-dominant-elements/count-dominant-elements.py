@@ -1,17 +1,9 @@
 class Solution:
     def countDominantElements(self, nums: list[int]) -> int:
-        n = len(nums)
-        m = 0
-        for i in range(n):
-            if i==0:
-                if n==1 or nums[i]>=nums[i+1]:
-                    m+=1
-            elif i==n-1:
-                if nums[i]>=nums[i-1]:
-                    m+=1
-            else:
-                a=(nums[i-1]+nums[i+1])/2
-                if nums[i]>=a:
-                    m+=1
-        return m
-        
+        if len(nums) == 1:
+            return 1
+        count = int(nums[0] >= nums[1]) + int(nums[-1] >= nums[-2])
+        for i in range(1, len(nums) - 1):
+            if 2 * nums[i] >= nums[i - 1] + nums[i + 1]:
+                count += 1
+        return count

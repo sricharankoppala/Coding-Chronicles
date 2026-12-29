@@ -1,17 +1,9 @@
 class Solution:
     def canAliceWin(self, n: int) -> bool:
-        if n < 10:
-            return False
-        elif n == 10:
-            return True
-
-        c = 0
-        t = n - 10
-        r = 9
-
-        while t>=r:
-            t-=r
-            r-=1
-            c+=1
-
-        return c%2==0
+        alice_turn = True
+        for required in range(10, 0, -1):
+            if n < required:
+                return not alice_turn
+            n -= required
+            alice_turn = not alice_turn
+        return not alice_turn

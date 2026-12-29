@@ -1,18 +1,9 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        d = {}
-        m = []
-
-        for i in bulbs:
-            if i not in d:
-                d[i]=1
+        on = set()
+        for bulb in bulbs:
+            if bulb in on:
+                on.remove(bulb)
             else:
-                d[i]+=1 
-
-        for i in d:
-            if d[i]%2!=0:
-                m.append(i)
-
-        m.sort()        
-
-        return m                   
+                on.add(bulb)
+        return sorted(on)
